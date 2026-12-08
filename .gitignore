@@ -1,0 +1,15 @@
+# Виртуальное окружение
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Артефакты Jupyter
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# Служебное macOS
+.DS_Store
+
+# Скачанные архивы (сами данные нужны — они лежат в labs/data)
+*.zip
