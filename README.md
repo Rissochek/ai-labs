@@ -29,14 +29,12 @@
 │   ├── data/                  # датасеты (скачиваются скриптом)
 │   ├── notebooks/             # готовые ноутбуки с выводами
 │   └── results/               # metrics.jsonl — журнал всех запусков
-├── notebooks_src/             # исходники ноутбуков в виде .py
 ├── scripts/
 │   ├── download_data.py       # загрузка датасетов
 │   └── run_nb.py              # поячеечный исполнитель ноутбуков
 ├── src/
 │   ├── labkit.py              # общие утилиты: данные, метрики, журнал
-│   ├── custom_models.py       # реализации алгоритмов «с нуля»
-│   └── py2nb.py               # сборка .py -> .ipynb
+│   └── custom_models.py       # реализации алгоритмов «с нуля»
 └── requirements.txt
 ```
 
@@ -125,12 +123,6 @@ python scripts/run_nb.py labs/notebooks/01_knn.ipynb   # пересчёт одн
 каждой ячейки, поэтому длинное обучение не теряется при обрыве
 процесса. Время выполнения каждой ячейки пишется в
 `labs/results/exec_log.jsonl`.
-
-Ноутбуки можно править в виде `.py` в `notebooks_src/` и пересобирать:
-
-```bash
-python src/py2nb.py notebooks_src/lab1_knn.py labs/notebooks/01_knn.ipynb
-```
 
 ## Требования
 
