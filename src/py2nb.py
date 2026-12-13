@@ -12,6 +12,23 @@ from pathlib import Path
 import nbformat as nbf
 
 
+def _strip_comment_prefix(lines: list[str]) -> list[str]:
+    """Снимает префикс комментария `#` со строк markdown-блока.
+
+    Без этого markdown-рендер трактует каждую строку вида `# текст`
+    как заголовок H1 — весь текст отображается огромным шрифтом.
+    """
+    stripped = []
+    for line in lines:
+        if line.startswith("# "):
+            stripped.append(line[2:])
+        elif line == "#":
+            stripped.append("")
+        else:
+            stripped.append(line)
+    return stripped
+
+
 def to_notebook(text: str) -> nbf.NotebookNode:
     nb = nbf.v4.new_notebook()
     nb.metadata = {
@@ -23,6 +40,7 @@ def to_notebook(text: str) -> nbf.NotebookNode:
         block = block.lstrip("\n")
         first, _, rest = block.partition("\n")
         if first.strip() == "[markdown]":
+            rest = "\n".join(_strip_comment_prefix(rest.split("\n")))
             cells.append(nbf.v4.new_markdown_cell(rest.strip("\n")))
         else:
             cells.append(nbf.v4.new_code_cell(block.rstrip("\n")))
